@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Contabilidade</title>
+</head>
+<body>
+    <header>
+        <img src="img/4e6b391e-cbb0-420b-965b-a38e47276300__1_-removebg-preview.png" alt="">
+        <h3><a href="home.html">Contabilizador de Lucro</a></h3>
+    </header>
+
+    <main>
+
+    <script>
+        // Dados do usuário
+        let nome = prompt("Qual é o seu nome?");
+        let idade = prompt("Qual é a sua idade?");
+
+        if (idade >= 18) {
+            document.write(`<p>Olá, ${nome}! Você é maior de idade.</p>`);
+        } else {
+            document.write(`<p>Olá, ${nome}! Você é menor de idade.</p>`);
+        }
+
+        let saldo = 1000;
+
+        // Funções do sistema
+        function calcularMultaImposto(diasAtraso) {
+            if (diasAtraso < 0) diasAtraso = 0;
+            return diasAtraso * 0.033;
+        }
+
+        function verificarSaldo() {
+            if (saldo > 0) {
+                document.write(`<p>Saldo positivo: R$ ${saldo}</p>`);
+            } else if (saldo === 0) {
+                document.write(`<p>Seu saldo está zerado.</p>`);
+            } else {
+                document.write(`<p>Saldo negativo: R$ ${saldo}</p>`);
+            }
+        }
+
+        function registrarGasto(valor) {
+            if (valor <= 0) {
+                document.write(`<p>Valor inválido para gasto!</p>`);
+                return;
+            }
+            saldo -= valor;
+            document.write(`<p>Gasto registrado: R$ ${valor}</p>`);
+            verificarSaldo();
+        }
+
+        function verificarVencimentoImposto() {
+            document.write("<p>O imposto vence todo dia 15 de cada mês.</p>");
+        }
+
+        function calcularMulta() {
+            let dias = prompt("Quantos dias de atraso?");
+            dias = Number(dias);
+            if (isNaN(dias) || dias < 0) {
+                document.write("<p>Valor inválido de dias!</p>");
+                return;
+            }
+            let multa = calcularMultaImposto(dias);
+            document.write(`<p>Multa por atraso: ${multa}%</p>`);
+        }
+
+        function verificarFerias() {
+            document.write("<p>Período de férias disponível em julho e dezembro.</p>");
+        }
+
+        let sair = false;
+
+        while (!sair) {
+            let opcao = prompt(
+                "=== Sistema de Informações ===\n" +
+                "1 - Verificar vencimento do imposto\n" +
+                "2 - Calcular multa por atraso\n" +
+                "3 - Verificar período de férias\n" +
+                "4 - Registrar gasto\n" +
+                "5 - Verificar saldo\n" +
+                "6 - Sair\n" +
+                "Digite o número da opção desejada:"
+            );
+
+            switch (opcao) {
+                case "1":
+                    verificarVencimentoImposto();
+                    break;
+                case "2":
+                    calcularMulta();
+                    break;
+                case "3":
+                    verificarFerias();
+                    break;
+                case "4":
+                    let valor = prompt("Digite o valor do gasto: R$");
+                    valor = Number(valor);
+                    registrarGasto(valor);
+                    break;
+                case "5":
+                    verificarSaldo();
+                    break;
+                case "6":
+                    document.write("<p>Encerrando o programa...</p>");
+                    sair = true;
+                    break;
+                default:
+                    document.write("<p>Opção inválida! Escolha de 1 a 6.</p>");
+            }
+
+            if (!sair) prompt("Pressione ENTER para continuar...");
+        }
+
+        document.write(`<p>Programa encerrado. Até mais, ${nome}!</p>`);
+    </script>
+
+    </main>
+</body>
+</html>

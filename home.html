@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Contabilidade</title>
+</head>
+<body>
+    <header>
+        <img src="img/4e6b391e-cbb0-420b-965b-a38e47276300__1_-removebg-preview.png" alt="">
+        <h3><a href="calendario.html">Sistema de informação</a></h3>
+    </header>
+
+    <main>
+        <p>
+            <p>
+
+            </p>
+        </p>
+   <script>
+    
+    let receita = Number(prompt("Digite a receita da empresa:"));
+    let custos = Number(prompt("Digite os custos da empresa:"));
+    let despesas = Number(prompt("Digite as despesas da empresa:"));
+
+   
+    document.write("Receita da empresa: R$ " + receita + "<br>");
+    document.write("Custos da empresa: R$ " + custos + "<br>");
+    document.write("Despesas da empresa: R$ " + despesas + "<br>");
+
+   
+    let lucro = receita - (custos + despesas);
+
+    
+    if (lucro > 0) {
+        document.write("A empresa está no lucro 🟢");
+        document.write("<img>");
+
+    } else if (lucro < 0) {
+        document.write("Cuidado, empresa está no vermelho 🔴");
+    } else {
+        document.write("A empresa está no ponto de equilíbrio ⚪");
+    }
+</script>
+
+</body>
+</html>
